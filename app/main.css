@@ -1,0 +1,115 @@
+:root {
+  --ink: #17302b;
+  --muted: #55706a;
+  --line: #d3dfd9;
+  --ground: #f4f8f5;
+  --accent: #0b6b50;
+
+  --aic-ink: var(--ink);
+  --aic-accent: var(--accent);
+  --aic-border: var(--line);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 32px 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+header {
+  grid-column: 1 / -1;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+section + section {
+  margin-top: 40px;
+}
+
+h2 {
+  font-size: 1.125rem;
+  color: var(--accent);
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.english {
+  font-weight: 600;
+}
+
+.roman,
+.note {
+  color: var(--muted);
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
+/* Nastaliq letters hang well below the line, so they need far more height than Latin text. */
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1.375rem;
+  line-height: 2.2;
+  text-align: right;
+}
+
+aside {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 32px;
+  }
+
+  aside {
+    position: static;
+    grid-row: 2;
+  }
+}
